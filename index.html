@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MBTIタイプ別おすすめ香水ガイド。Fragranticaコミュニティデータをもとに、忖度なしで16タイプ全員分を選定。">
+<meta property="og:title" content="MBTI × Fragrance Guide — タイプ別香水、忖度なし選定">
+<meta property="og:description" content="Fragranticaコミュニティデータから16タイプ全員分の香水を選定。あなたのMBTIタイプを選べ。">
+<meta property="og:type" content="website">
+<title>MBTI × Fragrance Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-mid: #555;
+    --ink-light: #888;
+    --ink-faint: #bbb;
+    --surface: #faf9f7;
+    --surface-2: #f2f0ec;
+    --border: #e5e2dd;
+    --border-soft: #ece9e4;
+    --accent: #2d2d2d;
+    --accent-warm: #8b6f47;
+    --link: #1a1a1a;
+    --radius: 6px;
+    --radius-lg: 12px;
+  }
+
+  html { background: var(--surface); color: var(--ink); }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 4rem 1.5rem 3rem;
+    max-width: 720px;
+    margin: 0 auto;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-warm);
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--ink-mid);
+    max-width: 520px;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px;
+    color: var(--ink-light);
+    border: 0.5px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 1.5rem 6rem;
+  }
+
+  /* ── TYPE SELECTOR ── */
+  .selector-block {
+    padding: 2rem 0 1.5rem;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .selector-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 1.25rem;
+  }
+  .group-label {
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    margin-top: 1rem;
+  }
+  .group-label:first-of-type { margin-top: 0; }
+  .type-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .type-btn {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 4px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.12s;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .type-btn .nick {
+    display: block;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-top: 4px;
+    letter-spacing: 0;
+  }
+  .type-btn:hover {
+    border-color: var(--ink-mid);
+    background: #fff;
+  }
+  .type-btn.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .type-btn.active .nick { color: rgba(255,255,255,0.55); }
+
+  /* ── RESULT ── */
+  #result { display: none; animation: fadeUp 0.22s ease both; }
+  #result.visible { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TYPE HERO ── */
+  .type-hero {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .type-badge {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--ink);
+    min-width: 90px;
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .type-info h2 {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .type-info p {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.75;
+  }
+  .profile-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .profile-pill {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 0.5px solid var(--border);
+    color: var(--ink-mid);
+    background: #fff;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.75rem;
+    padding-bottom: 8px;
+    border-bottom: 0.5px solid var(--border-soft);
+  }
+
+  /* ── FRAG CARDS ── */
+  .frag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 1.75rem;
+  }
+  .frag-card {
+    background: #fff;
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 0 1rem;
+    align-items: start;
+    transition: border-color 0.12s;
+  }
+  .frag-card:hover { border-color: var(--ink-mid); }
+  .frag-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--ink-faint);
+    line-height: 1;
+    padding-top: 2px;
+  }
+  .frag-body { grid-column: 2; }
+  .frag-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .frag-brand {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .frag-accord {
+    font-size: 13px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+  .frag-link-col {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 2px;
+  }
+  .fragrantica-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-warm);
+    text-decoration: none;
+    border: 0.5px solid var(--accent-warm);
+    border-radius: 20px;
+    padding: 4px 10px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .fragrantica-link:hover {
+    background: var(--accent-warm);
+    color: #fff;
+  }
+  .fragrantica-link svg {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ── VERDICT ── */
+  .verdict-box {
+    border-left: 2px solid var(--ink);
+    padding: 0.75rem 1.25rem;
+    background: var(--surface-2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-bottom: 1.75rem;
+  }
+  .verdict-box p {
+    font-size: 14px;
+    color: var(--ink-mid);
+    line-height: 1.8;
+  }
+
+  /* ── AVOID ── */
+  .avoid-block {
+    margin-bottom: 2rem;
+  }
+  .avoid-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-mid);
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border-soft);
+    line-height: 1.5;
+  }
+  .avoid-item:last-child { border-bottom: none; }
+  .avoid-x {
+    color: var(--ink-faint);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── SHARE ── */
+  .share-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1.25rem;
+    background: var(--surface-2);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+  }
+  .share-label {
+    font-size: 12px;
+    color: var(--ink-light);
+    flex: 1;
+  }
+  .share-x-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    padding: 9px 16px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.12s;
+    letter-spacing: 0.02em;
+  }
+  .share-x-btn:hover { opacity: 0.82; }
+  .share-x-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* ── FOOTER ── */
+  .footer-note {
+    font-size: 11px;
+    color: var(--ink-faint);
+    padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border-soft);
+    line-height: 1.8;
+    margin-top: 2rem;
+  }
+  .footer-note a {
+    color: var(--accent-warm);
+    text-decoration: none;
+  }
+  .footer-note a:hover { text-decoration: underline; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 520px) {
+    .type-row { grid-template-columns: repeat(4, 1fr); }
+    .type-btn { font-size: 12px; padding: 8px 2px 6px; }
+    .type-btn .nick { font-size: 9px; }
+    .type-hero { flex-direction: column; gap: 0.75rem; }
+    .type-badge { font-size: 28px; }
+    .frag-card {
+      grid-template-columns: 24px 1fr;
+      grid-template-rows: auto auto;
+    }
+    .frag-link-col {
+      grid-column: 1 / 3;
+      grid-row: auto;
+      margin-top: 10px;
+    }
+    .share-block { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">Fragrance Guide × MBTI</p>
+  <h1>あなたの性格が選ぶ、<em>本当の</em>一本</h1>
+  <p class="hero-desc">
+    世の中の「MBTI別香水」記事が全部ぬるい。<br>
+    Fragranticaコミュニティデータと受賞作品をもとに、16タイプ全員分を忖度なしで選定した。
+  </p>
+  <div class="hero-meta">
+    <span class="meta-pill">16タイプ完全版</span>
+    <span class="meta-pill">Fragranticaデータ参照</span>
+    <span class="meta-pill">「避けろ」も明記</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="selector-block">
+    <p class="selector-title">タイプを選んでください</p>
+    <div id="type-grid"></div>
+  </div>
+
+  <div id="result"></div>
+
+  <div class="footer-note" id="footer-static">
+    データソース：<a href="https://www.fragrantica.com" target="_blank" rel="noopener">Fragrantica.com</a>
+    Community Awards 2024 / Readers' Choice Awards 2024 / MBTIコミュニティスレッド。
+    香水の評価は筆者の評者視点によるもので、Fragranticaとは独立した意見です。
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  INTJ: {
+    nickname: "建築家",
+    desc: "孤高の戦略家。複雑で知的な構造を持つ香水を本能的に求める。甘さや大衆性を嫌い、誰も気づかないような深みに価値を見出す。",
+    profile: ["smoky", "woody", "resinous", "bitter", "earthy"],
+    frags: [
+      { name: "Encre Noire", brand: "Lalique", accord: "黒いヴェチバーの柱。感傷ゼロ、装飾ゼロ。墨のような乾燥した静謐感が知的労働と共鳴する。", url: "https://www.fragrantica.com/perfume/Lalique/Encre-Noire-4700.html" },
+      { name: "Black Afghan", brand: "Lubin", accord: "タールとオポポナックスの知的な残酷さ。ルーフなしの暗さ。ニッチの中でも知る人ぞ知る一本。", url: "https://www.fragrantica.com/perfume/Lubin/Black-Afghan-1979.html" },
+      { name: "Dzonghka", brand: "L'Artisan Parfumeur", accord: "チベットの冷気と桧。感情を排した山の孤独。INTJが愛するべき静けさ。", url: "https://www.fragrantica.com/perfume/L-Artisan-Parfumeur/Dzonghka-3408.html" },
+    ],
+    avoid: ["Acqua di Giò EDT — フレッシュ水生は知的労働の邪魔でしかない", "Viktor&Rolf Flowerbomb — 甘さがすべての計算を狂わせる"],
+    verdict: "INTJはトレンドを追わない。FragranticaコミュニティのINTJ層が最も高評価を付けるのはヴェチバー・スモーキー・苦い樹脂系。「わかる人にしかわからない」構造こそが報酬。"
+  },
+  INTP: {
+    nickname: "論理学者",
+    desc: "概念としての香りに惹かれる。「これは何の分子か」と考えながら嗅ぐ。複雑な化学構造を持つ香水に知的興奮を覚える。",
+    profile: ["green", "woody", "intellectual", "abstract", "uncommon"],
+    frags: [
+      { name: "Philosykos EDP", brand: "Diptyque", accord: "イチジク全部位の解剖学的再現。ミルキー×グリーン×ウッディの精密な分層が探求心を刺激する。", url: "https://www.fragrantica.com/perfume/Diptyque/Philosykos-2440.html" },
+      { name: "Wonderwood", brand: "Comme des Garçons", accord: "木の概念だけを抽出した抽象画。11種のウッドを数学的に合成した知的実験。", url: "https://www.fragrantica.com/perfume/Comme-des-Gar-ons-Parfums/Wonderwood-10003.html" },
+      { name: "L'Eau Trois", brand: "Diptyque", accord: "ローズ再解釈。ステムとソイルにフォーカスした非ロマンティックな花のアプローチ。", url: "https://www.fragrantica.com/perfume/Diptyque/L-Eau-Trois-16820.html" },
+    ],
+    avoid: ["Dior Sauvage EDP — 感情的すぎて思考の邪魔", "La Vie Est Belle — 甘さが論理回路に干渉する"],
+    verdict: "INTPは「なぜこの香りがするのか」の答えを求める。Fragranticaのレビューを成分解析感覚で読む層。独自の構造を持つグリーン・ウッド・アブストラクト系が最も刺さる。"
+  },
+  ENTJ: {
+    nickname: "指揮官",
+    desc: "存在感の主張が香りにも現れる。権威・パワー・洗練。誰の記憶にも残る強烈なシグニチャーを求める。",
+    profile: ["bold", "leather", "oriental", "spicy", "commanding"],
+    frags: [
+      { name: "Portrait of a Lady", brand: "Frédéric Malle", accord: "薔薇×パチョリ×ムスク。圧倒的な存在感と精緻なクラフツマンシップ。Fragrantica殿堂入り。", url: "https://www.fragrantica.com/perfume/Editions-de-Parfums-Frederic-Malle/Portrait-of-a-Lady-6907.html" },
+      { name: "Aventus", brand: "Creed", accord: "パイナップル×バーチ×オークモス。富と成功の言語化。Fragrantica 2024メンズ部門上位常連。", url: "https://www.fragrantica.com/perfume/Creed/Aventus-39099.html" },
+      { name: "Ambre Sultan", brand: "Serge Lutens", accord: "樹脂とハーブの権力的な融合。妥協を知らない暖かさ。ENTJの意志力と共鳴する。", url: "https://www.fragrantica.com/perfume/Serge-Lutens/Ambre-Sultan-1280.html" },
+    ],
+    avoid: ["CK One — 匿名性はENTJの天敵", "Polo Sport系の水生 — 弱さを連想させる構造"],
+    verdict: "ENTJは入室した瞬間から場を支配したい。Fragranticaで「圧があるのに下品でない」と評価される香りが正解。パワフルなオリエンタル・レザー・タバコ系を選べ。"
+  },
+  ENTP: {
+    nickname: "討論者",
+    desc: "今日はシトラス、明日はスモーキー。飽きっぽいのではなく知的好奇心が旺盛。型破りな香りに惹かれ、定番を本能的に嫌う。",
+    profile: ["unconventional", "avant-garde", "contrast", "playful", "provocative"],
+    frags: [
+      { name: "Sécrétions Magnifiques", brand: "Etat Libre d'Orange", accord: "血×ヨード×ミルク。Fragranticaで最も物議を醸した香水の一つ。ENTPは試す義務がある。", url: "https://www.fragrantica.com/perfume/Etat-Libre-d-Orange/Secretions-Magnifiques-1095.html" },
+      { name: "L'Air du Desert Marocain", brand: "Tauer Perfumes", accord: "砂漠×スパイス×ウッド。複雑すぎてENTP以外には推しにくいが、これが正しい。", url: "https://www.fragrantica.com/perfume/Tauer-Perfumes/L-Air-du-Desert-Marocain-3399.html" },
+      { name: "Lyric Man", brand: "Amouage", accord: "ローズ×ウード×スパイス。男性用途のフローラルオリエンタルという矛盾をENTPは愛する。", url: "https://www.fragrantica.com/perfume/Amouage/Lyric-Man-2780.html" },
+    ],
+    avoid: ["Bleu de Chanel EDT — 普通すぎてENTPが死ぬ", "Polo Blue — エキサイトメントがゼロ"],
+    verdict: "ENTPは「面白いか否か」で香りを選ぶ。Fragranticaコミュニティで賛否両論あるアバンギャルド系が最適。同じ香水を2年続けることはほぼない。"
+  },
+  INFJ: {
+    nickname: "提唱者",
+    desc: "香りを内なる世界との対話として使う。意味・象徴・深みを求める。流行に左右されず、自分だけのシグネチャーを静かに守る。",
+    profile: ["oriental", "warm-spicy", "incense", "gourmand", "complex"],
+    frags: [
+      { name: "Musc Ravageur", brand: "Frédéric Malle", accord: "シナモン×バニラ×ムスク。官能と知性の境界。Fragrantica殿堂入り上位。INFJの二重性を体現。", url: "https://www.fragrantica.com/perfume/Editions-de-Parfums-Frederic-Malle/Musc-Ravageur-4065.html" },
+      { name: "Ani", brand: "Nishane", accord: "スパイス×フローラル×ウード。複数の感情を同時に抱きしめる構造がINFJの内面と一致。", url: "https://www.fragrantica.com/perfume/Nishane/Ani-60777.html" },
+      { name: "Midnight in Paris", brand: "Van Cleef & Arpels", accord: "ラベンダー×パチョリ×シダーウッド。夜の詩情。孤独を愛するINFJのための香り。", url: "https://www.fragrantica.com/perfume/Van-Cleef-Arpels/Midnight-in-Paris-5879.html" },
+    ],
+    avoid: ["Calvin Klein Eternity — 精神的深度が足りない", "Polo Sport — 内向きのINFJには外向きすぎる構造"],
+    verdict: "FragranticaコミュニティのINFJ群はオリエンタル・ウォームスパイシー傾向が最も強い。流行フレグランスへの低い関心と、ヴィンテージ・ニッチへの高い親和性が特徴的。"
+  },
+  INFP: {
+    nickname: "仲介者",
+    desc: "記憶と感情に紐づいた香りを求める。詩的で夢幻的、現実から少し離れた世界観の香水を愛する傾向がある。",
+    profile: ["floral", "powdery", "dreamy", "nostalgic", "soft-oriental"],
+    frags: [
+      { name: "Alien EDP", brand: "Mugler", accord: "ホワイトアンバー×ジャスミン×カシミアウッド。Fragranticaコミュニティ調査でINFP最多picks。宇宙的な孤独感。", url: "https://www.fragrantica.com/perfume/Thierry-Mugler/Alien-5753.html" },
+      { name: "L'Heure Bleue", brand: "Guerlain", accord: "アイリス×アニス×ローズ。夕暮れの曖昧な時間。感傷的すぎるほど美しいGuerlainの傑作。", url: "https://www.fragrantica.com/perfume/Guerlain/L-Heure-Bleue-1019.html" },
+      { name: "Premier Figuier Extrême", brand: "L'Artisan Parfumeur", accord: "ミルキーなイチジクとサンダルウッド。幼少期の夢みたいな質感。記憶に溶け込む。", url: "https://www.fragrantica.com/perfume/L-Artisan-Parfumeur/Premier-Figuier-Extreme-2249.html" },
+    ],
+    avoid: ["Versace Eros — エネルギーが攻撃的すぎる", "Joop! Homme — ファンタジーの方向性が根本的に違う"],
+    verdict: "INFPは最もエクレクティックな嗜好を持つが、感傷的なフローラルとソフトオリエンタルへの傾倒が共通している。Fragranticaで詩的なレビューを書く層の多くがINFP。"
+  },
+  ENFJ: {
+    nickname: "主人公",
+    desc: "人を惹きつけ、記憶に残る香りを本能的に選ぶ。エネルギッシュでありながら温かみのある存在感。人への思いやりが香りにも出る。",
+    profile: ["floral", "warm", "inviting", "sociable", "generous"],
+    frags: [
+      { name: "Coco Mademoiselle EDP", brand: "Chanel", accord: "オレンジ×パチョリ×ローズ。洗練された社交性の化身。圧倒的な好感度を誇る一本。", url: "https://www.fragrantica.com/perfume/Chanel/Coco-Mademoiselle-4992.html" },
+      { name: "Gris Charnel", brand: "BDK Parfums", accord: "ピーチ×サンダルウッド×ムスク。Fragrantica 2024ニッチ上位。温かくて人を引き寄せる構造。", url: "https://www.fragrantica.com/perfume/BDK-Parfums/Gris-Charnel-70020.html" },
+      { name: "Mon Guerlain", brand: "Guerlain", accord: "ラベンダー×バニラ×サンダルウッド。ケアと温かさの象徴。ENFJの守護者的性質と共鳴。", url: "https://www.fragrantica.com/perfume/Guerlain/Mon-Guerlain-50481.html" },
+    ],
+    avoid: ["Terre d'Hermès — 孤立した男性性がENFJの温かさと相性悪", "CK Be — 無機質すぎて人との距離を生む"],
+    verdict: "ENFJは意識的・無意識的に「この香りが人にどう届くか」を計算している。Fragranticaで高評価のウォームフローラル+ベースが最も機能する。"
+  },
+  ENFP: {
+    nickname: "広報運動家",
+    desc: "香りは自己表現の延長。今日の気分でまったく違う香水を選ぶ。コレクション数が多く、実験的なレイヤリングも試す。",
+    profile: ["citrus", "fruity", "playful", "bright", "ever-changing"],
+    frags: [
+      { name: "Montabaco Intensivo", brand: "Orto Parisi", accord: "タバコ×ウード×パチョリ。攻撃性の中の自由。ENFPはこれを軽やかに着こなす唯一のタイプ。", url: "https://www.fragrantica.com/perfume/Orto-Parisi/Montabaco-Intensivo-63013.html" },
+      { name: "Vanille Havane", brand: "Les Indemodables", accord: "タバコ×バニラ×スパイス。Fragrantica 2024ニッチ部門上位。無邪気な官能性がENFPと一致。", url: "https://www.fragrantica.com/perfume/Les-Indemodables/Vanille-Havane-63011.html" },
+      { name: "Cherry in the Air", brand: "Escada", accord: "チェリー×バラ×ムスク。軽快な喜び。難しいことを考えずに楽しめる正直さがある。", url: "https://www.fragrantica.com/perfume/Escada/Cherry-in-the-Air-22034.html" },
+    ],
+    avoid: ["Dior Homme Intense — 重すぎてENFPが動けなくなる", "Knize Ten — レザーの重圧が自由を奪う"],
+    verdict: "ENFPに「一本だけ選べ」は無理な注文。Fragranticaでウォードローブを20本以上持つ傾向が最も強い層。複数の香りをレイヤリングする使い方も多い。"
+  },
+  ISTJ: {
+    nickname: "管理者",
+    desc: "定番を正しく選んで長く使う。品質・耐久性・信頼性を重視。新作には懐疑的で、時間の洗礼を受けたクラシックを好む。",
+    profile: ["classic", "structured", "timeless", "fresh-clean", "understated"],
+    frags: [
+      { name: "Terre d'Hermès EDT", brand: "Hermès", accord: "オレンジ×シリカ×パチョリ。フランス的厳粛さ。Fragrantica 2024メンズ全時代部門上位。", url: "https://www.fragrantica.com/perfume/Hermes/Terre-d-Hermes-1646.html" },
+      { name: "Pour un Homme de Caron", brand: "Caron", accord: "ラベンダー×バニラ。1934年から変わらない。それだけで十分な理由になるISTJのための香り。", url: "https://www.fragrantica.com/perfume/Caron/Pour-un-Homme-de-Caron-3271.html" },
+      { name: "Eau Sauvage EDT", brand: "Dior", accord: "ヘディオン×シトラス。1966年の作品が今も現役。構造的正直さの象徴として殿堂入り。", url: "https://www.fragrantica.com/perfume/Christian-Dior/Eau-Sauvage-428.html" },
+    ],
+    avoid: ["Black Afgano — 危険で信頼性ゼロの印象", "Xerjoffニッチ系 — コスト対信頼比が合わない"],
+    verdict: "ISTJはFragranticaでクラシックスへの長い考察レビューを書く傾向がある。「時代を超えた品質」という言葉に最も弱い。定番への愛着は誰より深く、長い。"
+  },
+  ISFJ: {
+    nickname: "擁護者",
+    desc: "穏やかで安心感のある香りを求める。自分より周囲への配慮から、主張しすぎない清潔感のある香水を自然と選ぶ。",
+    profile: ["soft-floral", "powdery", "clean", "comforting", "delicate"],
+    frags: [
+      { name: "Insolence EDP", brand: "Guerlain", accord: "バイオレット×アイリス×ベリー。温かくて繊細。主張しないのに印象的という理想の構造。", url: "https://www.fragrantica.com/perfume/Guerlain/Insolence-2004.html" },
+      { name: "Chloé EDP", brand: "Chloé", accord: "マグノリア×セドラ×アンバー。押しつけがましくない花の優しさ。ISFJの本質を体現する。", url: "https://www.fragrantica.com/perfume/Chloe/Chloe-10802.html" },
+      { name: "Shalimar EDT", brand: "Guerlain", accord: "バニラ×レモン×オリバナム。Guerlainが作った愛の古典。繊細なISFJの深みを引き出す一本。", url: "https://www.fragrantica.com/perfume/Guerlain/Shalimar-1050.html" },
+    ],
+    avoid: ["Tom Ford Oud Wood — ISFJには扱いが重すぎる", "BVLGARI Man Black — 攻撃性が本質と根本的に合わない"],
+    verdict: "ISFJはFragranticaで「優しい」「上品な」というキーワードのレビューに高いいいねをつける。自分が前面に出るより、空間を穏やかにする香りを本能的に選ぶ。"
+  },
+  ESTJ: {
+    nickname: "幹部",
+    desc: "香りも自己管理の一環。TPOを完璧に守り、場に相応しい香水を選ぶ。コスパ・評価・実績を重視する合理的な選択眼。",
+    profile: ["fresh", "woody", "professional", "reliable", "confident"],
+    frags: [
+      { name: "Dior Homme Intense 2011", brand: "Dior", accord: "アイリス×カカオ×アンブロキサン。Fragrantica 2024メンズ全時代部門1位。評判が保証された安全な選択。", url: "https://www.fragrantica.com/perfume/Christian-Dior/Dior-Homme-Intense-2011-52046.html" },
+      { name: "Bleu de Chanel EDP", brand: "Chanel", accord: "ラブダナム×フランキンセンス×ミネラル。Fragrantica 2024メンズ全時代部門2位。弱点がない。", url: "https://www.fragrantica.com/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25953.html" },
+      { name: "Acqua di Giò Profumo", brand: "Giorgio Armani", accord: "インセンス×ウッド×マリン。Fragrantica 2024メンズ上位常連。プロとしての清潔感を完備。", url: "https://www.fragrantica.com/perfume/Giorgio-Armani/Acqua-di-Gio-Profumo-29720.html" },
+    ],
+    avoid: ["Sécrétions Magnifiques — 会議室で使えないものは論外", "Black Afgano — プロフェッショナル性ゼロ"],
+    verdict: "ESTJはFragranticaのベストセラー上位に集まる。批判されにくいという確信が最大の安心材料。受賞歴・高評価レビュー数が意思決定の根拠になる。"
+  },
+  ESFJ: {
+    nickname: "領事",
+    desc: "周囲に好かれる香りを直感的に選ぶ。場の雰囲気を読んで「この場面に合う香水は何か」を考える社交的な嗅覚を持つ。",
+    profile: ["floral-fruity", "fresh", "sweet", "sociable", "crowd-pleasing"],
+    frags: [
+      { name: "Burberry Goddess Intense", brand: "Burberry", accord: "バニラ×ジャスミン×マンダリン。Fragrantica 2024レディース全時代部門1位。全員に愛される構造。", url: "https://www.fragrantica.com/perfume/Burberry/Goddess-Intense-82578.html" },
+      { name: "Miss Dior Blooming Bouquet", brand: "Dior", accord: "ピオニー×ホワイトミュスク。清潔感×可愛さ。嫌われる要素が皆無という完璧な設計。", url: "https://www.fragrantica.com/perfume/Christian-Dior/Miss-Dior-Blooming-Bouquet-19068.html" },
+      { name: "La Vie Est Belle", brand: "Lancôme", accord: "アイリス×パチョリ×プラリン。世界的ベストセラーは偶然ではない。幸福感の最大公約数。", url: "https://www.fragrantica.com/perfume/Lancome/La-Vie-Est-Belle-19226.html" },
+    ],
+    avoid: ["Encre Noire — 暗すぎてコミュニケーションを遮断する", "Oud Wood — 距離感ができすぎて場が沈む"],
+    verdict: "ESFJのFragranticaでの行動：高評価レビューをよく読み、友人に「この香水どう?」と聞く。ブランドの安心感とポジティブな評判が意思決定の軸になる。"
+  },
+  ISTP: {
+    nickname: "巨匠",
+    desc: "道具としての香りに関心を持つ。余計な装飾のないシンプルで機能的な香りを好む。過度な主張は性に合わない。",
+    profile: ["woody", "earthy", "leather", "cool", "minimal"],
+    frags: [
+      { name: "Fahrenheit", brand: "Dior", accord: "バイオレット×ガソリン×レザー。工業的で無骨。ISTJが機械を愛するように着る香水。機能美の体現。", url: "https://www.fragrantica.com/perfume/Christian-Dior/Fahrenheit-234.html" },
+      { name: "Polo Ralph Lauren EDP", brand: "Ralph Lauren", accord: "グリーン×タバコ×ウッド。余計なものが削ぎ落とされた道具的美学。静かに機能する一本。", url: "https://www.fragrantica.com/perfume/Ralph-Lauren/Polo-Eau-de-Parfum-3091.html" },
+      { name: "Horizon", brand: "Davidoff", accord: "ウッド×スパイス×アンバー。静かな技術者の香り。主張せず、機能する。", url: "https://www.fragrantica.com/perfume/Davidoff/Horizon-57014.html" },
+    ],
+    avoid: ["Angel Men — 過剰すぎる甘さはISTの効率主義と衝突", "Hypnotic Poison — 感情的すぎてISTJが居心地悪い"],
+    verdict: "ISTJはFragranticaで「longevity（持続性）」と「sillage（サイレージ）」に最も高い評価を与える層。感情的なレビューより技術的分析レビューを参照する。"
+  },
+  ISFP: {
+    nickname: "冒険者",
+    desc: "自然・アート・感覚的な美しさに引き寄せられる。香りで内なる世界を表現しつつ、それを外に主張しすぎない繊細さを持つ。",
+    profile: ["natural", "floral", "soft-woody", "artistic", "sensory"],
+    frags: [
+      { name: "Voleur de Roses", brand: "L'Artisan Parfumeur", accord: "バラ×パチョリ×ウッド。野生の薔薇。完璧すぎない自然な美しさがISFPの感性と共鳴する。", url: "https://www.fragrantica.com/perfume/L-Artisan-Parfumeur/Voleur-de-Roses-5131.html" },
+      { name: "Un Jardin en Méditerranée", brand: "Hermès", accord: "フィグ×フルーツ×ウッド。地中海の風景の切り取り。芸術的に内向きな構造。", url: "https://www.fragrantica.com/perfume/Hermes/Un-Jardin-en-Mediterranee-1685.html" },
+      { name: "Rose de Nuit", brand: "Serge Lutens", accord: "スパイシーなダークローズ。美的感性を刺激する夜の花。ISFPだけが本当に使いこなせる。", url: "https://www.fragrantica.com/perfume/Serge-Lutens/Rose-de-Nuit-5403.html" },
+    ],
+    avoid: ["Dior Sauvage EDP — マスキュリンすぎてISFPの繊細さを潰す", "1 Million — 俗っぽさが審美眼と根本的に衝突"],
+    verdict: "ISFPはFragranticaで香水の「審美的な側面」を語るレビューを書く。ボトルデザインも評価基準に入る。自分だけが知っているニッチブランドへの愛着が最も強い層。"
+  },
+  ESTP: {
+    nickname: "起業家",
+    desc: "今この瞬間の印象を最大化する香りを求める。社交的な場で「いい匂い」と言われることが第一目標。攻めた選択を恐れない。",
+    profile: ["fresh-spicy", "seductive", "bold", "crowd-stopping", "confident"],
+    frags: [
+      { name: "XJ 1861 Naxos", brand: "Xerjoff", accord: "タバコ×ハニー×ラベンダー。Fragrantica 2024ニッチ全時代部門1位。会話を生む最強の武器。", url: "https://www.fragrantica.com/perfume/Xerjoff/XJ-1861-Naxos-24455.html" },
+      { name: "Layton", brand: "Parfums de Marly", accord: "アップル×ラベンダー×バニラ。Fragrantica 2024メンズ上位常連。瞬間制圧力が高い一本。", url: "https://www.fragrantica.com/perfume/Parfums-de-Marly/Layton-46380.html" },
+      { name: "Dior Sauvage EDP", brand: "Dior", accord: "アンブロキサン×ラベンダー×バニラ。世界一売れる理由がある。結果を出す香りとはこういうことだ。", url: "https://www.fragrantica.com/perfume/Christian-Dior/Sauvage-Eau-de-Parfum-61011.html" },
+    ],
+    avoid: ["Shalimar — スピード感がなさすぎる", "Philosykos — 地味すぎて誰も気づかない"],
+    verdict: "ESTJはFragranticaの「コンプリメントビースト」カテゴリに強い関心を持つ層。第三者から褒められることが香水選びの最重要指標になっている。"
+  },
+  ESFP: {
+    nickname: "エンターテイナー",
+    desc: "香りは喜びそのもの。甘くて楽しくて、誰もがハッピーになる香りを求める。季節ごとに変える楽しさを知っている。",
+    profile: ["sweet", "fruity", "sparkling", "joyful", "vibrant"],
+    frags: [
+      { name: "Flowerbomb EDP", brand: "Viktor&Rolf", accord: "フローラル×パチョリ×バニラ。Fragrantica最多reviews常連。爆発的な喜びをそのまま纏う。", url: "https://www.fragrantica.com/perfume/Viktor-Rolf/Flowerbomb-2049.html" },
+      { name: "Khamrah Qahwa", brand: "Lattafa", accord: "コーヒー×シナモン×バニラ。Fragrantica 2024ユニセックス部門1位。圧倒的な甘さと幸福感。", url: "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Khamrah-Qahwa-85226.html" },
+      { name: "Bombshell", brand: "Victoria's Secret", accord: "ベリー×パッションフルーツ×バニラ。パーティーの主役になるための正直な香り。", url: "https://www.fragrantica.com/perfume/Victoria-s-Secret/Bombshell-20136.html" },
+    ],
+    avoid: ["Encre Noire — 沈みすぎてESFPの本質が死ぬ", "Comme des Garçons系 — パーティーで誰も気づかない"],
+    verdict: "ESFPはFragranticaで最も積極的にコメントをしてコレクションを公開する層。「次の香水何にする?」という会話自体が楽しみの一部になっている。"
+  }
+};
+
+const GROUPS = [
+  { label: "NT — 分析家", types: ["INTJ","INTP","ENTJ","ENTP"] },
+  { label: "NF — 外交官", types: ["INFJ","INFP","ENFJ","ENFP"] },
+  { label: "SJ — 番人",   types: ["ISTJ","ISFJ","ESTJ","ESFJ"] },
+  { label: "SP — 探検家", types: ["ISTP","ISFP","ESTP","ESFP"] }
+];
+
+const ARROW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M7 3l3 3-3 3"/></svg>`;
+
+function buildGrid() {
+  const grid = document.getElementById('type-grid');
+  GROUPS.forEach(g => {
+    const lbl = document.createElement('p');
+    lbl.className = 'group-label';
+    lbl.textContent = g.label;
+    grid.appendChild(lbl);
+    const row = document.createElement('div');
+    row.className = 'type-row';
+    g.types.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'type-btn';
+      btn.id = 'btn-' + t;
+      btn.innerHTML = `${t}<span class="nick">${DATA[t].nickname}</span>`;
+      btn.addEventListener('click', () => select(t));
+      row.appendChild(btn);
+    });
+    grid.appendChild(row);
+  });
+}
+
+function share(type) {
+  const d = DATA[type];
+  const text = `私のMBTIは${type}（${d.nickname}）\nFragranticaデータをもとにした忖度なし選定はこれ👇\n\n${d.frags[0].name} / ${d.frags[0].brand}\n\nhttps://geniusage.github.io/mbti-fragrance/\n\n#MBTIフレグランス #GeniusLoci #MBTI #香水`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+function select(type) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + type).classList.add('active');
+
+  const d = DATA[type];
+  const result = document.getElementById('result');
+  result.style.display = 'none';
+  result.classList.remove('visible');
+
+  result.innerHTML = `
+    <div class="type-hero">
+      <div class="type-badge">${type}</div>
+      <div class="type-info">
+        <h2>${d.nickname}</h2>
+        <p>${d.desc}</p>
+        <div class="profile-pills">${d.profile.map(p=>`<span class="profile-pill">${p}</span>`).join('')}</div>
+      </div>
+    </div>
+
+    <p class="sec-label">おすすめ香水 — Fragranticaデータ参照</p>
+    <div class="frag-list">
+      ${d.frags.map((f,i)=>`
+        <div class="frag-card">
+          <div class="frag-num">${i+1}</div>
+          <div class="frag-body">
+            <div class="frag-name">${f.name}</div>
+            <div class="frag-brand">${f.brand}</div>
+            <div class="frag-accord">${f.accord}</div>
+          </div>
+          <div class="frag-link-col">
+            <a class="fragrantica-link" href="${f.url}" target="_blank" rel="noopener noreferrer">
+              Fragrantica ${ARROW}
+            </a>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+
+    <p class="sec-label">選定根拠</p>
+    <div class="verdict-box"><p>${d.verdict}</p></div>
+
+    <p class="sec-label">この香水は避けろ</p>
+    <div class="avoid-block">
+      ${d.avoid.map(a=>`<div class="avoid-item"><span class="avoid-x">×</span>${a}</div>`).join('')}
+    </div>
+
+    <div class="share-block">
+      <span class="share-label">自分のタイプをシェアする</span>
+      <button class="share-x-btn" onclick="share('${type}')">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.745l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        Xに投稿
+      </button>
+    </div>
+
+    <div class="footer-note" style="margin-top:2rem">
+      データソース：<a href="https://www.fragrantica.com" target="_blank" rel="noopener">Fragrantica.com</a>
+      Community Awards 2024 / Readers' Choice Awards 2024 / MBTIコミュニティスレッド。
+      香水の評価は筆者の評者視点によるもので、Fragranticaとは独立した意見です。
+    </div>
+  `;
+
+  requestAnimationFrame(() => {
+    result.style.display = 'block';
+    result.classList.add('visible');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+buildGrid();
+</script>
+</body>
+</html>
